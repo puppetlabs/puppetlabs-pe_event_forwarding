@@ -62,6 +62,7 @@ jobs:
     name: "Spec Tests (Puppet: ${{matrix.puppet_version}}, Ruby Ver: ${{matrix.ruby_version}})"
     needs: "setup_matrix"
     runs-on: ubuntu-latest
+    if: matrix.puppet_version != '~> 9.0' || secrets.TWINGATE_PUBLIC_REPO_KEY != ''
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.setup_matrix.outputs.spec_matrix) }}
